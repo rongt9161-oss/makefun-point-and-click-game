@@ -1,0 +1,24 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The Last Light of Marrow Bay</title>
+<style>
+  html, body { margin: 0; height: 100%; overflow: hidden; background: #141021; }
+  #wrap { position: fixed; inset: 0; display: flex; align-items: center; justify-content: center; background: #141021; }
+  /* The canvas keeps its 1280x720 shape and letterboxes on any screen; the game
+     draws everything itself, so nothing is ever fetched from the network. */
+  #game { display: block; width: min(100vw, 177.78vh); height: min(100vh, 56.25vw); background: #1a1430; touch-action: none; }
+  /* Read aloud, never shown: the status line screen readers announce. */
+  #status { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+</style>
+</head>
+<body>
+<div id="wrap">
+  <canvas id="game" width="1280" height="720" aria-label="The Last Light of Marrow Bay: a point-and-click adventure. Relight the lighthouse lamp before the ferry is lost."></canvas>
+</div>
+<p id="status" role="status" aria-live="polite"></p>
+<script type="module" src="./src/main.js"></script>
+</body>
+</html>
